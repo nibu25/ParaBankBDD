@@ -1,6 +1,5 @@
 Feature: ParaBank Login
 
-  @smoke
   Scenario: Successful login with valid credentials and verify title
     Given User is on the Parabank login page
     When User enters valid username and password
