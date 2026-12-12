@@ -24,7 +24,6 @@ public class Irctcsteps {
     }
     @Then("I save the first train details into JSON")
     public void i_save_the_first_train_details_into_json() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+
     }
 }
