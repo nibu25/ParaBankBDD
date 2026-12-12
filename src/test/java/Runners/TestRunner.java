@@ -7,7 +7,10 @@ import io.cucumber.testng.CucumberOptions;
         features = "src/test/resources/features",
         glue = {"Stepdef", "Hooks"},
         dryRun = false,
-        plugin = {"pretty"}
+        plugin = {"pretty",
+                "html:target/cucumber-reports/cucumber.html",
+                "json:target/cucumber-reports/cucumber.json"
+        }
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
 }
