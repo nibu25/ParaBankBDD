@@ -1,5 +1,6 @@
 Feature: IRCTC Train Search
 
+  @smoke
   Scenario Outline: Search trains and save the first train details
     Given I open the IRCTC website
     When I search trains from "<from>" to "<to>"
