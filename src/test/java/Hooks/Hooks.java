@@ -19,20 +19,15 @@ public class Hooks {
     public void tearDown(Scenario scenario) {
         WebDriver driver = DriverFactory.getDriver();
 
-        if (driver != null) {
-
-            // Capture screenshot for both PASS and FAIL
-            byte[] screenshot = ((TakesScreenshot) driver)
-                    .getScreenshotAs(OutputType.BYTES);
-
-            scenario.attach(
-                    screenshot,
-                    "image/png",
-                    scenario.getName()
-            );
-
-            // Close browser after screenshot
-            DriverFactory.quitDriver();
+        try {
+            if (driver != null && scenario.isFailed()) {
+                byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+                scenario.attach(screenshot, "image/png", "Failed: " + scenario.getName());
+            }
+        } finally {
+            if (driver != null) {
+                DriverFactory.quitDriver();   // always runs, even if the screenshot fails
+            }
         }
     }
 }
