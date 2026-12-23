@@ -15,5 +15,5 @@ Feature: Ui Testing Playground elements test
     When I click on the Alerts button
     Then I click alert and closed the alert
     Then I click confirm and closed the confirm
-    Then I click prompt and closed the prompt
+    Then I click prom pt and closed the prompt
 
